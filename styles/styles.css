@@ -1,75 +1,187 @@
 /*
- * Copyright 2020 Adobe. All rights reserved.
- * This file is licensed to you under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License. You may obtain a copy
- * of the License at http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
- * OF ANY KIND, either express or implied. See the License for the specific language
- * governing permissions and limitations under the License.
+ * shyam design system
+ * Black and white: shyam black is the page, paper white is the band (`light` sections).
+ * Tokens first, then base elements, buttons, icons and sections.
+ * Decisions and usage rules live in DESIGN.md.
  */
 
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  color-scheme: dark;
 
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  /* palette: shyam black and paper white, pitambar the one yellow */
+  --shyam-950: oklch(18% 0 0deg);
+  --shyam-900: oklch(22.5% 0 0deg);
+  --shyam-800: oklch(28% 0 0deg);
+  --shyam-700: oklch(36% 0 0deg);
+  --paper: oklch(98.5% 0.002 85deg);
+  --paper-2: oklch(95.5% 0 0deg);
+  --pitambar: oklch(85% 0.165 88deg);
+  --pitambar-hover: oklch(89% 0.15 92deg);
 
-  /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  /* surfaces */
+  --background-color: var(--shyam-950);
+  --surface-color: var(--shyam-900);
+  --well-color: oklch(14.5% 0 0deg);
+  --hairline: rgb(255 255 255 / 9%);
 
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  /* ink */
+  --text-color: var(--paper);
+  --text-secondary: oklch(84% 0 0deg);
+  --text-muted: oklch(70% 0 0deg);
+  --text-faint: oklch(52% 0 0deg);
 
-  /* nav height */
+  /* the one accent, plus colour by meaning */
+  --accent-color: var(--pitambar);
+  --accent-hover-color: var(--pitambar-hover);
+  --on-accent-color: var(--shyam-950);
+  --good-color: oklch(76% 0.17 150deg);
+  --bad-color: oklch(70% 0.19 27deg);
+  --warn-color: oklch(80% 0.15 70deg);
+
+  /* icon hues, from the peacock feather and the lotus: one per meaning, never on surfaces */
+  --icon-peacock: oklch(72% 0.15 250deg);
+  --icon-emerald: oklch(78% 0.16 160deg);
+  --icon-teal: oklch(80% 0.11 205deg);
+  --icon-lotus: oklch(76% 0.15 350deg);
+
+  /* primary control: the light that leads on dark */
+  --primary-color: var(--paper);
+  --primary-hover-color: #fff;
+  --on-primary-color: var(--shyam-950);
+
+  /* links and focus */
+  --link-color: var(--text-color);
+  --link-decoration-color: var(--text-faint);
+  --link-hover-color: var(--text-color);
+  --focus-ring-color: var(--pitambar);
+
+  /* type */
+  --body-font-family: geist, geist-fallback, system-ui, sans-serif;
+  --heading-font-family: var(--body-font-family);
+  --code-font-family: geist-mono, geist-mono-fallback, ui-monospace, monospace;
+  --display-font-size: clamp(3.5rem, 1.6rem + 8vw, 9rem);
+  --heading-font-size-xxl: clamp(2.75rem, 1.8rem + 4.2vw, 5.25rem);
+  --heading-font-size-xl: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --heading-font-size-l: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --heading-font-size-m: 1.25rem;
+  --heading-font-size-s: 1.125rem;
+  --heading-font-size-xs: 1rem;
+  --body-font-size-l: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --body-font-size-m: 1.0625rem;
+  --body-font-size-s: 0.9375rem;
+  --body-font-size-xs: 0.8125rem;
+
+  /* space: 4px steps */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --section-space: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2rem);
+  --content-max-width: 1200px;
+  --measure: 62ch;
+
+  /* radii: nested radius = outer minus the gap between */
+  --radius-xs: 4px;
+  --radius-s: 6px;
+  --radius-control: 10px;
+  --radius-panel: 12px;
+  --radius-card: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* material: on dark, edges are hairline rings and nothing casts a shadow */
+  --shadow-card: 0 0 0 1px var(--hairline);
+  --shadow-ink:
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    inset 0 -4px 6px -3px oklch(18% 0 0deg / 12%),
+    0 0 0 1px rgb(255 255 255 / 10%);
+  --shadow-accent:
+    inset 0 1px 0 rgb(255 255 255 / 45%),
+    inset 0 -4px 6px -3px oklch(55% 0.14 70deg / 35%);
+
+  /*
+   * motion: quiet. Colour on hover, 1px on press, a critically damped
+   * spring for things that open. Nothing animates on scroll or on its own.
+   */
+  --ease-spring: linear(0, 0.014, 0.05, 0.1, 0.159, 0.222, 0.287, 0.352, 0.414, 0.473, 0.528, 0.58, 0.627, 0.67, 0.708, 0.743, 0.775, 0.802, 0.827, 0.849, 0.868, 0.886, 0.9, 0.914, 0.925, 0.935, 0.944, 0.952, 0.958, 0.964, 0.969, 0.973, 0.977, 0.98, 0.983, 0.985, 0.987, 0.989, 0.991, 0.992, 0.993, 0.994, 0.995, 0.996, 0.996, 0.997, 0.997, 0.998, 1);
+  --duration-hover: 160ms;
+  --duration-press: 120ms;
+  --duration-open: 480ms;
+
+  /* chrome */
   --nav-height: 64px;
 }
 
-/* fallback fonts */
+/* light: the paper band, from section metadata `Style: light` */
+main .section.light,
+main .section.highlight {
+  --background-color: var(--paper);
+  --surface-color: #fff;
+  --well-color: var(--paper-2);
+  --hairline: oklch(18% 0 0deg / 10%);
+  --text-color: var(--shyam-950);
+  --text-secondary: oklch(38% 0 0deg);
+  --text-muted: oklch(50% 0 0deg);
+  --text-faint: oklch(70% 0 0deg);
+  --good-color: oklch(55% 0.16 150deg);
+  --bad-color: oklch(55% 0.21 27deg);
+  --warn-color: oklch(62% 0.16 60deg);
+  --icon-peacock: oklch(52% 0.17 250deg);
+  --icon-emerald: oklch(55% 0.15 160deg);
+  --icon-teal: oklch(56% 0.11 205deg);
+  --icon-lotus: oklch(58% 0.19 350deg);
+  --primary-color: var(--shyam-950);
+  --primary-hover-color: var(--shyam-800);
+  --on-primary-color: var(--paper);
+  --focus-ring-color: var(--shyam-950);
+  --shadow-card:
+    0 0 0 1px var(--hairline),
+    0 1px 2px oklch(18% 0 0deg / 4%),
+    0 12px 32px -16px oklch(18% 0 0deg / 22%);
+  --shadow-ink:
+    inset 0 1px 0 rgb(255 255 255 / 13%),
+    inset 0 -4px 6px -3px rgb(0 0 0 / 35%),
+    0 0 0 1px oklch(18% 0 0deg / 90%),
+    0 1px 2px rgb(0 0 0 / 14%),
+    0 4px 10px -3px rgb(0 0 0 / 22%);
+  --shadow-accent:
+    inset 0 1px 0 rgb(255 255 255 / 45%),
+    inset 0 -4px 6px -3px oklch(55% 0.14 70deg / 35%),
+    0 0 0 1px oklch(55% 0.12 75deg / 55%),
+    0 1px 2px rgb(0 0 0 / 10%),
+    0 4px 10px -3px oklch(18% 0 0deg / 18%);
+
+  color-scheme: light;
+}
+
+/* fallback fonts, metric-matched to Geist so the swap does not shift layout */
 @font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
+  font-family: geist-fallback;
+  size-adjust: 101.43%;
+  ascent-override: 99.6%;
+  descent-override: 29.6%;
+  line-gap-override: 0%;
   src: local('Arial');
 }
 
 @font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
+  font-family: geist-mono-fallback;
+  size-adjust: 100%;
+  ascent-override: 101%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: local('Courier New');
 }
 
-@media (width >= 900px) {
-  :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
-  }
-}
-
+/* base */
 body {
   display: none;
   margin: 0;
@@ -77,11 +189,20 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  line-height: 1.55;
+  font-synthesis: none;
+  text-rendering: optimizelegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body.appear {
   display: block;
+}
+
+::selection {
+  background-color: var(--pitambar);
+  color: var(--shyam-950);
 }
 
 header {
@@ -98,26 +219,49 @@ footer .footer[data-block-status="loaded"] {
   visibility: visible;
 }
 
+footer {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* headings: medium weight, tight only at display sizes */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 1.4em;
+  margin-bottom: 0.4em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
-  scroll-margin: 40px;
+  text-wrap: balance;
+  scroll-margin: calc(var(--nav-height) + var(--space-6));
 }
 
-h1 { font-size: var(--heading-font-size-xxl); }
-h2 { font-size: var(--heading-font-size-xl); }
-h3 { font-size: var(--heading-font-size-l); }
-h4 { font-size: var(--heading-font-size-m); }
-h5 { font-size: var(--heading-font-size-s); }
-h6 { font-size: var(--heading-font-size-xs); }
+h1 {
+  margin-top: 0;
+  font-size: var(--heading-font-size-xxl);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  font-size: var(--heading-font-size-xl);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+h3 {
+  font-size: var(--heading-font-size-l);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+h4 { font-size: var(--heading-font-size-m); font-weight: 600; }
+h5 { font-size: var(--heading-font-size-s); font-weight: 600; }
+h6 { font-size: var(--heading-font-size-xs); font-weight: 600; }
 
 p,
 dl,
@@ -125,25 +269,84 @@ ol,
 ul,
 pre,
 blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 1em;
+  margin-bottom: 0;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+.default-content-wrapper > :first-child {
+  margin-top: 0;
+}
+
+/* a paragraph straight after h1 or h2 is the lead */
+:is(h1, h2) + p {
+  max-width: var(--measure);
+  margin-top: var(--space-5);
+  color: var(--text-secondary);
+  font-size: var(--body-font-size-l);
+  line-height: 1.45;
+}
+
+small,
+.small {
+  font-size: var(--body-font-size-xs);
+  color: var(--text-muted);
+}
+
+hr {
+  margin: var(--space-12) 0;
+  border: 0;
+  border-top: 1px solid var(--hairline);
 }
 
 code,
-pre {
-  font-size: var(--body-font-size-s);
+pre,
+kbd,
+samp {
+  font-family: var(--code-font-family);
+  font-size: 0.9em;
+}
+
+:not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-xs);
+  background-color: var(--well-color);
+  box-shadow: inset 0 0 0 1px var(--hairline);
 }
 
 pre {
-  padding: 16px;
-  border-radius: 8px;
-  background-color: var(--light-color);
+  padding: var(--space-5);
+  border-radius: var(--radius-panel);
+  background-color: var(--well-color);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  font-size: var(--body-font-size-s);
+  line-height: 1.6;
   overflow-x: auto;
   white-space: pre;
 }
 
-main > div {
-  margin: 40px 16px;
+/* a code span inside a heading becomes the mono proof word: # Built to score `100` */
+:is(h1, h2, h3) code {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-family: var(--code-font-family);
+  font-size: 1em;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+}
+
+blockquote {
+  margin-inline: 0;
+  font-size: var(--heading-font-size-l);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
 input,
@@ -153,21 +356,44 @@ button {
   font: inherit;
 }
 
+main img {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
 /* links */
 a:any-link {
   color: var(--link-color);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: var(--link-decoration-color);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
   overflow-wrap: break-word;
+  transition: text-decoration-color var(--duration-hover) ease;
 }
 
 a:hover {
   color: var(--link-hover-color);
-  text-decoration: underline;
+  text-decoration-color: currentcolor;
 }
 
-/* buttons */
+:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+/*
+ * buttons, from authored formatting:
+ * **link** primary (shyam ink), _link_ secondary (quiet link), **_link_** accent (pitambar).
+ * Spend the accent once per page.
+ */
+
+/* consecutive buttons sit on one line and wrap on narrow screens */
 p.button-wrapper {
-  margin: 12px 0;
+  display: inline-flex;
+  margin: var(--space-6) var(--space-6) 0 0;
+  vertical-align: middle;
 }
 
 a.button:any-link,
@@ -176,150 +402,193 @@ button.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-2);
   max-width: 100%;
+  min-height: 44px;
   margin: 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
+  border: 0;
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-5);
+  background-color: transparent;
+  color: var(--text-color);
   font: inherit;
+  font-size: var(--body-font-size-s);
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition:
+    background-color var(--duration-hover) ease,
+    text-decoration-color var(--duration-hover) ease,
+    translate var(--duration-press) ease;
 }
 
-a.button[aria-disabled="true"],
-button.button:disabled {
-  cursor: not-allowed;
-  pointer-events: none;
+a.button:active,
+button.button:active {
+  translate: 0 1px;
 }
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
+  background-color: var(--primary-color);
+  color: var(--on-primary-color);
+  box-shadow: var(--shadow-ink);
 }
 
 a.button.primary:hover,
-a.button.primary:focus-visible,
-button.button.primary:hover,
-button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+button.button.primary:hover {
+  background-color: var(--primary-hover-color);
+  color: var(--on-primary-color);
 }
 
-a.button.primary[aria-disabled="true"],
-a.button.primary[aria-disabled="true"]:hover,
-a.button.primary[aria-disabled="true"]:focus-visible,
-button.button.primary:disabled,
-button.button.primary:disabled:hover,
-button.button.primary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-a.button.secondary,
-button.button.secondary {
-  border-color: var(--text-color);
-  background-color: transparent;
-  color: var(--text-color);
-}
-
-a.button.secondary:hover,
-a.button.secondary:focus-visible,
-button.button.secondary:hover,
-button.button.secondary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-a.button.secondary[aria-disabled="true"],
-a.button.secondary[aria-disabled="true"]:hover,
-a.button.secondary[aria-disabled="true"]:focus-visible,
-button.button.secondary:disabled,
-button.button.secondary:disabled:hover,
-button.button.secondary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-/* high-impact call-to-action */
 a.button.accent,
 button.button.accent {
-  border-color: var(--link-color);
-  background-color: var(--link-color);
-  color: var(--background-color);
+  background-color: var(--accent-color);
+  color: var(--on-accent-color);
+  box-shadow: var(--shadow-accent);
 }
 
 a.button.accent:hover,
-a.button.accent:focus-visible,
-button.button.accent:hover,
-button.button.accent:focus-visible {
-  border-color: var(--link-hover-color);
-  background-color: var(--link-hover-color);
+button.button.accent:hover {
+  background-color: var(--accent-hover-color);
+  color: var(--on-accent-color);
 }
 
-a.button.accent[aria-disabled="true"],
-a.button.accent[aria-disabled="true"]:hover,
-a.button.accent[aria-disabled="true"]:focus-visible,
-button.button.accent:disabled,
-button.button.accent:disabled:hover,
-button.button.accent:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+/* secondary is a quiet link with an arrow, never a second outlined button */
+a.button.secondary,
+button.button.secondary {
+  padding-inline: 0;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 
-main img {
-  max-width: 100%;
-  width: auto;
-  height: auto;
+a.button.secondary::after,
+button.button.secondary::after {
+  content: '';
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background-color: currentcolor;
+  mask: url('/icons/arrow-right.svg') center / contain no-repeat;
 }
 
+a.button.secondary:hover,
+button.button.secondary:hover {
+  color: var(--text-color);
+  text-decoration-color: currentcolor;
+}
+
+a.button[aria-disabled="true"],
+button.button:disabled {
+  background-color: var(--well-color);
+  color: var(--text-faint);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+a.button.secondary[aria-disabled="true"],
+button.button.secondary:disabled {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/*
+ * icons: Phosphor regular, painted with currentcolor through a mask
+ * (scripts.js sets --icon), so they follow the text and take a hue by meaning.
+ */
 .icon {
   display: inline-block;
-  height: 24px;
-  width: 24px;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.25em;
 }
 
 .icon img {
-  height: 100%;
+  display: block;
   width: 100%;
+  height: 100%;
 }
+
+.icon[style*="--icon"] {
+  background-color: currentcolor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.icon[style*="--icon"] img {
+  visibility: hidden;
+}
+
+/* icon hues by meaning: speed, performance, authoring, code, success */
+.icon-lightning { color: var(--icon-lotus); }
+
+.icon-gauge,
+.icon-chart-line-up { color: var(--icon-emerald); }
+.icon-file-doc { color: var(--icon-peacock); }
+
+.icon-code,
+.icon-plugs-connected { color: var(--icon-teal); }
+.icon-check { color: var(--good-color); }
 
 /* sections */
 main > .section {
-  margin: 40px 0;
-}
-
-main > .section > div {
-  max-width: 1200px;
-  margin: auto;
-  padding: 0 24px;
+  margin: 0;
+  padding: calc(var(--section-space) / 2) 0;
+  background-color: var(--background-color);
+  color: var(--text-color);
 }
 
 main > .section:first-of-type {
-  margin-top: 0;
+  padding-top: var(--space-12);
 }
 
-@media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
+main > .section > div {
+  max-width: var(--content-max-width);
+  margin: auto;
+  padding: 0 var(--gutter);
+}
+
+main > .section > div + div {
+  margin-top: var(--space-12);
+}
+
+/* section metadata styles: light (paper band), well (recessed dark band) */
+main > .section.light,
+main > .section.highlight,
+main > .section.well {
+  padding: var(--section-space) 0;
+}
+
+main > .section.well {
+  --background-color: var(--well-color);
+}
+
+main > .section.narrow > div {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+}
+
+main > .section.center .default-content-wrapper {
+  text-align: center;
+}
+
+main > .section.center :is(h1, h2) + p {
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
-}
-
-/* section metadata */
-main .section.light,
-main .section.highlight {
-  background-color: var(--light-color);
-  margin: 0;
-  padding: 40px 0;
 }
