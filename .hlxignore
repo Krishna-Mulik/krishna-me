@@ -6,3 +6,7 @@ package.json
 package-lock.json
 test/*
 sync-block-collection.sh
+
+# local style guide and test pages
+content/*
+blocks/style-guide/*

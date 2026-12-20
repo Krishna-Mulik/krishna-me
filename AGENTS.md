@@ -14,6 +14,10 @@ Edge Delivery Services. Read a block first. Omissions are in the repo or known.
 ## Outdated
 - `fstab.yaml`, `helix-query.yaml`, `paths.json` are retired. Config lives at tools.aem.live.
 
+## Design
+- Design system: `DESIGN.md` (Geist, Phosphor, black and white with one tilak gold accent). Read it before styling anything.
+- Preview tokens at `/drafts/style-guide` (`content/drafts/`, local only).
+
 ## Remember
 - `npx -y @adobe/aem-cli up`: local code, previewed content.
 - Merging `main` ships code; content publishes separately.

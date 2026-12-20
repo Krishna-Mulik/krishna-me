@@ -8,15 +8,15 @@
 :root {
   color-scheme: dark;
 
-  /* palette: shyam black and paper white, pitambar the one yellow */
+  /* palette: shyam black and paper white, tilak gold the one accent */
   --shyam-950: oklch(18% 0 0deg);
   --shyam-900: oklch(22.5% 0 0deg);
   --shyam-800: oklch(28% 0 0deg);
   --shyam-700: oklch(36% 0 0deg);
   --paper: oklch(98.5% 0.002 85deg);
   --paper-2: oklch(95.5% 0 0deg);
-  --pitambar: oklch(85% 0.165 88deg);
-  --pitambar-hover: oklch(89% 0.15 92deg);
+  --tilak: #dcb13a;
+  --tilak-hover: #c79a28;
 
   /* surfaces */
   --background-color: var(--shyam-950);
@@ -31,8 +31,8 @@
   --text-faint: oklch(52% 0 0deg);
 
   /* the one accent, plus colour by meaning */
-  --accent-color: var(--pitambar);
-  --accent-hover-color: var(--pitambar-hover);
+  --accent-color: var(--tilak);
+  --accent-hover-color: var(--tilak-hover);
   --on-accent-color: var(--shyam-950);
   --good-color: oklch(76% 0.17 150deg);
   --bad-color: oklch(70% 0.19 27deg);
@@ -53,7 +53,7 @@
   --link-color: var(--text-color);
   --link-decoration-color: var(--text-faint);
   --link-hover-color: var(--text-color);
-  --focus-ring-color: var(--pitambar);
+  --focus-ring-color: var(--tilak);
 
   /* type */
   --body-font-family: geist, geist-fallback, system-ui, sans-serif;
@@ -103,9 +103,7 @@
     inset 0 1px 0 rgb(255 255 255 / 70%),
     inset 0 -4px 6px -3px oklch(18% 0 0deg / 12%),
     0 0 0 1px rgb(255 255 255 / 10%);
-  --shadow-accent:
-    inset 0 1px 0 rgb(255 255 255 / 45%),
-    inset 0 -4px 6px -3px oklch(55% 0.14 70deg / 35%);
+  --shadow-accent: inset 0 1px 0 rgb(255 255 255 / 22%);
 
   /*
    * motion: quiet. Colour on hover, 1px on press, a critically damped
@@ -152,12 +150,7 @@ main .section.highlight {
     0 0 0 1px oklch(18% 0 0deg / 90%),
     0 1px 2px rgb(0 0 0 / 14%),
     0 4px 10px -3px rgb(0 0 0 / 22%);
-  --shadow-accent:
-    inset 0 1px 0 rgb(255 255 255 / 45%),
-    inset 0 -4px 6px -3px oklch(55% 0.14 70deg / 35%),
-    0 0 0 1px oklch(55% 0.12 75deg / 55%),
-    0 1px 2px rgb(0 0 0 / 10%),
-    0 4px 10px -3px oklch(18% 0 0deg / 18%);
+  --shadow-accent: inset 0 1px 0 rgb(255 255 255 / 22%);
 
   color-scheme: light;
 }
@@ -201,7 +194,7 @@ body.appear {
 }
 
 ::selection {
-  background-color: var(--pitambar);
+  background-color: var(--tilak);
   color: var(--shyam-950);
 }
 
@@ -385,7 +378,7 @@ a:hover {
 
 /*
  * buttons, from authored formatting:
- * **link** primary (shyam ink), _link_ secondary (quiet link), **_link_** accent (pitambar).
+ * **link** primary (shyam ink), _link_ secondary (quiet link), **_link_** accent (tilak gold).
  * Spend the accent once per page.
  */
 

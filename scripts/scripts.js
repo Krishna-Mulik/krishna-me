@@ -143,12 +143,23 @@ function decorateButtons(main) {
 }
 
 /**
+ * Paints icons with currentColor: the SVG becomes a CSS mask (styles.css),
+ * so an icon follows its text colour and dark sections.
+ * @param {Element} element The container element
+ */
+export function decorateIconMasks(element) {
+  element.querySelectorAll('span.icon > img[data-icon-name]').forEach((img) => {
+    img.parentElement.style.setProperty('--icon', `url("${img.src}")`);
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
-// eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
   decorateIcons(main);
+  decorateIconMasks(main);
   buildAutoBlocks(main);
   decorateSections(main);
   decorateBlocks(main);
