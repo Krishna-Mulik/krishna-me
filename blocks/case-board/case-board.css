@@ -1,0 +1,334 @@
+/*
+ * case-board: evidence pinned to a board and joined by red thread.
+ * The board and its paper are black and white. The thread is the only colour.
+ */
+main > .section > .case-board-wrapper {
+  max-width: 640px;
+}
+
+.case-board {
+  --board-color: oklch(27% 0 0deg);
+  --thread-color: oklch(56% 0.215 27deg);
+  --thread-light-color: oklch(70% 0.17 27deg);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-10) var(--space-4);
+  align-items: start;
+  padding: var(--space-8) var(--space-4) var(--space-10);
+  border-radius: var(--radius-s);
+  background-color: var(--board-color);
+
+  /* pressed cork, in greys */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -1.25'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23c)' opacity='.55'/%3E%3C/svg%3E");
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 8%),
+    inset 0 2px 10px rgb(0 0 0 / 55%),
+    0 0 0 8px oklch(12% 0 0deg),
+    0 0 0 9px rgb(255 255 255 / 16%);
+}
+
+/* paper: always white, whichever band the board hangs on */
+.case-board .case-board-piece {
+  --text-color: var(--shyam-950);
+  --text-secondary: oklch(38% 0 0deg);
+  --link-color: var(--shyam-950);
+  --link-hover-color: var(--shyam-950);
+  --link-decoration-color: oklch(70% 0 0deg);
+  --focus-ring-color: var(--shyam-950);
+
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-2);
+  border-radius: 2px;
+  background-color: oklch(96% 0 0deg);
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 40%),
+    0 6px 12px -2px rgb(0 0 0 / 45%);
+  color: var(--text-color);
+  rotate: var(--tilt, 0deg);
+  transition: box-shadow var(--duration-hover) ease;
+}
+
+.case-board .case-board-target,
+.case-board .case-board-note {
+  grid-column: 1 / -1;
+}
+
+.case-board .case-board-photo {
+  overflow: hidden;
+  background-color: var(--shyam-900);
+}
+
+.case-board .case-board-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.case-board .case-board-text {
+  padding: var(--space-3) var(--space-1) var(--space-2);
+}
+
+.case-board .case-board-text :is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.case-board .case-board-text p {
+  max-width: none;
+  margin: var(--space-1) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--body-font-size-xs);
+  line-height: 1.4;
+}
+
+.case-board .case-board-target .case-board-text :is(h2, h3, h4, h5, h6) {
+  font-size: var(--heading-font-size-m);
+  letter-spacing: -0.01em;
+}
+
+.case-board .case-board-target .case-board-text p {
+  font-size: var(--body-font-size-s);
+}
+
+/* a lead: a note held by a strip of tape */
+.case-board .case-board-note {
+  justify-self: end;
+  width: 92%;
+  padding: var(--space-5) var(--space-8) var(--space-6) var(--space-4);
+}
+
+.case-board .case-board-note::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 72px;
+  height: 22px;
+  background-color: rgb(205 205 205 / 62%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+  translate: -50% 0;
+  rotate: -2deg;
+}
+
+.case-board .case-board-note .case-board-text {
+  padding: 0;
+}
+
+.case-board .case-board-note .case-board-text h3 {
+  font-size: var(--heading-font-size-m);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.case-board .case-board-note .case-board-text p {
+  margin-top: var(--space-2);
+}
+
+/* the whole piece is the button that opens it; a link in its text stays on top */
+.case-board .case-board-open {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.case-board .case-board-open:focus-visible {
+  outline-color: var(--tilak);
+  outline-offset: 3px;
+}
+
+.case-board .case-board-text a {
+  position: relative;
+  z-index: 1;
+}
+
+.case-board .case-board-piece.is-open {
+  opacity: 0;
+}
+
+/* where the thread is pinned to each piece */
+.case-board .case-board-anchor {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.case-board .case-board-note .case-board-anchor {
+  inset: auto 14px 14px auto;
+}
+
+.case-board .case-board-target .case-board-anchor {
+  inset: auto 14px 18px auto;
+}
+
+/* the last print of a pair is pinned at its corner, so the thread drops past its caption */
+.case-board [data-slot$="-3"] .case-board-anchor {
+  left: calc(100% - 10px);
+}
+
+.case-board [data-slot$="-3"] .case-board-text {
+  padding-right: var(--space-4);
+}
+
+/* nobody hangs a board dead straight */
+.case-board [data-slot$="-1"] { --tilt: -0.8deg; }
+.case-board [data-slot$="-2"] { --tilt: 1.2deg; }
+.case-board [data-slot$="-3"] { --tilt: -1.4deg; }
+.case-board [data-slot="2-1"] { --tilt: 0.9deg; }
+.case-board [data-slot="2-2"] { --tilt: -1.6deg; }
+.case-board [data-slot="2-3"] { --tilt: 1deg; }
+
+/* thread and pins */
+.case-board .case-board-threads {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.case-board .case-board-threads path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.case-board .case-board-shadow {
+  stroke: rgb(0 0 0 / 38%);
+  stroke-width: 3;
+  translate: 2px 5px;
+}
+
+.case-board .case-board-yarn {
+  stroke: var(--thread-color);
+  stroke-width: 2.75;
+}
+
+.case-board .case-board-threads .case-board-twist {
+  stroke: var(--thread-light-color);
+  stroke-width: 1.25;
+  stroke-dasharray: 2 3;
+  stroke-linecap: butt;
+}
+
+/* a pin goes in as the thread reaches it */
+.case-board .case-board-pin {
+  opacity: 0;
+  scale: 1.8;
+  transition:
+    scale 220ms var(--ease-spring),
+    opacity 80ms linear;
+}
+
+.case-board .is-in .case-board-pin {
+  opacity: 1;
+  scale: 1;
+}
+
+.case-board .case-board-tip {
+  fill: var(--thread-light-color);
+  stroke: oklch(96% 0 0deg);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+
+.case-board .case-board-tip.is-running {
+  opacity: 1;
+}
+
+.case-board .case-board-pin-shadow {
+  fill: rgb(0 0 0 / 40%);
+}
+
+.case-board .case-board-pin-loop {
+  fill: none;
+  stroke: var(--thread-color);
+  stroke-width: 2.5;
+}
+
+.case-board .case-board-pin-head {
+  fill: oklch(24% 0 0deg);
+  stroke: oklch(10% 0 0deg);
+  stroke-width: 0.5;
+}
+
+.case-board .case-board-pin-light {
+  fill: rgb(255 255 255 / 80%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-board .case-board-piece:hover,
+  .case-board .case-board-piece.is-held {
+    box-shadow:
+      0 2px 3px rgb(0 0 0 / 30%),
+      0 18px 28px -4px rgb(0 0 0 / 55%);
+  }
+
+  .case-board .is-held .case-board-open {
+    cursor: grabbing;
+  }
+}
+
+/*
+ * wide: five columns, two rows, the target in the middle.
+ * lead 1 on the left, lead 2 along the bottom, lead 3 on the right.
+ * Anything beyond three leads of three pieces flows into rows below.
+ */
+@media (width >= 1100px) {
+  main > .section > .case-board-wrapper {
+    max-width: 1400px;
+  }
+
+  .case-board {
+    grid-template-columns: 1fr 1fr 1.75fr 1fr 1fr;
+    gap: var(--space-12) var(--space-8);
+    padding: var(--space-10);
+  }
+
+  .case-board .case-board-note {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+    padding: var(--space-6) var(--space-4) var(--space-10);
+  }
+
+  .case-board .case-board-target { grid-area: 1 / 3; }
+  .case-board [data-slot="1-1"] { grid-area: 1 / 1; }
+  .case-board [data-slot="1-2"] { grid-area: 2 / 1; }
+  .case-board [data-slot="1-3"] { grid-area: 1 / 2; margin-top: var(--space-10); }
+  .case-board [data-slot="2-1"] { grid-area: 2 / 2; margin-top: var(--space-6); }
+  .case-board [data-slot="2-2"] { grid-area: 2 / 3; width: 66%; justify-self: center; }
+  .case-board [data-slot="2-3"] { grid-area: 2 / 4; margin-top: var(--space-3); }
+  .case-board [data-slot="3-1"] { grid-area: 1 / 5; }
+  .case-board [data-slot="3-2"] { grid-area: 2 / 5; }
+  .case-board [data-slot="3-3"] { grid-area: 1 / 4; margin-top: var(--space-10); }
+
+  /* the outer prints tuck up into the space under their short notes */
+  .case-board .case-board-print:is([data-slot="1-2"], [data-slot="3-2"]) { margin-top: calc(-1 * var(--space-10)); }
+
+  .case-board [data-slot$="-3"] .case-board-text { padding-right: var(--space-1); }
+  .case-board [data-slot$="-3"] .case-board-anchor { left: 50%; }
+  .case-board .case-board-note .case-board-anchor { inset: auto auto 18px 50%; }
+  .case-board [data-slot="2-1"] .case-board-anchor { inset: auto 16px 18px auto; }
+
+  .case-board .case-board-target .case-board-anchor { inset: 18px auto auto 18px; }
+  .case-board .case-board-target .case-board-anchor-2 { inset: auto 18px 18px auto; }
+  .case-board .case-board-target .case-board-anchor-3 { inset: 18px 18px auto auto; }
+}

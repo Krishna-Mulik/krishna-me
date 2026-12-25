@@ -25,3 +25,172 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+
+/* services variant */
+.cards.services > ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+}
+
+.cards.services > ul > li {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  background: none;
+}
+
+.cards.services .cards-service-tab {
+  display: flex;
+  align-items: flex-start;
+  height: 16px;
+}
+
+.cards.services .cards-service-tab span {
+  box-sizing: border-box;
+  background-color: var(--surface-color);
+  border-block-start: 1px solid var(--hairline);
+}
+
+.cards.services .cards-service-tab span:first-child {
+  flex: 3;
+  height: 16px;
+  border-inline-start: 1px solid var(--hairline);
+  border-start-start-radius: var(--radius-control);
+}
+
+.cards.services .cards-service-tab span:last-child {
+  flex: 2;
+  height: 1px;
+  margin-block-start: 15px;
+}
+
+.cards.services .cards-service-tab svg {
+  flex: none;
+}
+
+.cards.services .cards-service-tab .fill {
+  fill: var(--surface-color);
+}
+
+.cards.services .cards-service-tab .line {
+  fill: none;
+  stroke: var(--hairline);
+}
+
+/* the sides of the card continue through every part below the tab */
+.cards.services .cards-service-title,
+.cards.services .cards-card-image,
+.cards.services .cards-card-body,
+.cards.services .cards-service-action {
+  margin: 0;
+  padding-inline: 20px;
+  background-color: var(--surface-color);
+  border-inline: 1px solid var(--hairline);
+}
+
+.cards.services .cards-service-title {
+  padding-block: 4px 16px;
+}
+
+.cards.services .cards-service-title h2,
+.cards.services .cards-service-title h3,
+.cards.services .cards-service-title h4 {
+  margin: 0;
+  padding-block-end: 16px;
+  font-size: var(--heading-font-size-s);
+  border-block-end: 1px solid var(--hairline);
+}
+
+.cards.services .cards-card-image {
+  position: relative;
+  height: 220px;
+  color: var(--text-color);
+}
+
+.cards.services .cards-card-image picture,
+.cards.services .cards-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cards.services .cards-card-image img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.cards.services .cards-card-image.is-drawn img {
+  opacity: 0;
+}
+
+/* the drawing sits inside the same side padding as the text */
+.cards.services .cards-card-image canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cards.services .cards-card-body {
+  flex: 1;
+  padding-block: 20px;
+}
+
+.cards.services .cards-card-body p {
+  margin: 0;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--hairline);
+}
+
+.cards.services .cards-service-action {
+  padding-block-end: 16px;
+  border-block-end: 1px solid var(--hairline);
+  border-end-start-radius: var(--radius-control);
+  border-end-end-radius: var(--radius-control);
+}
+
+.cards.services .cards-service-action p {
+  margin: 0;
+}
+
+.cards.services .cards-card-body p ~ p {
+  border: 0;
+}
+
+.cards.services .cards-service-action a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  color: var(--text-color);
+  font-size: var(--body-font-size-s);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* a ringed square holding the arrow */
+.cards.services .cards-service-action a::before,
+.cards.services .cards-service-action a::after {
+  content: '';
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.cards.services .cards-service-action a::before {
+  position: absolute;
+  inset-inline-end: 0;
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.cards.services .cards-service-action a::after {
+  background-color: currentcolor;
+  mask: url('../../icons/arrow-right.svg') center / 18px no-repeat;
+}
+
+.cards.services .cards-service-action a:hover::before {
+  background-color: var(--well-color);
+}

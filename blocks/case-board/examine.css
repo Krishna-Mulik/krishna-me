@@ -1,0 +1,186 @@
+/* case-board, one piece up close: lit paper in a black room, with a letter on its back */
+.case-board-examine {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: var(--space-16) var(--space-4) var(--space-6);
+  background: none;
+  color: var(--text-color);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.case-board-examine[open] {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-6);
+  place-items: center;
+}
+
+.case-board-examine::backdrop {
+  background-color: rgb(0 0 0 / 90%);
+  transition: opacity 280ms ease;
+}
+
+.case-board-examine.is-closing::backdrop {
+  opacity: 0;
+}
+
+.case-board-examine-stage {
+  width: min(100%, 640px, max(300px, 100dvh - 270px));
+  perspective: 1800px;
+}
+
+.case-board-examine-card {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: rotate 820ms cubic-bezier(0.5, 0, 0.2, 1);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.case-board-examine-card img {
+  -webkit-user-drag: none;
+}
+
+.case-board-examine-card.is-held {
+  transition: none;
+  cursor: grabbing;
+}
+
+/* both sides share one cell, so the paper is the size of its longer side */
+.case-board-examine-face {
+  --text-color: var(--shyam-950);
+  --text-secondary: oklch(32% 0 0deg);
+  --link-color: var(--shyam-950);
+  --link-hover-color: var(--shyam-950);
+
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-3);
+  border-radius: 3px;
+  background-color: oklch(96% 0 0deg);
+  color: var(--text-color);
+  backface-visibility: hidden;
+}
+
+.case-board-examine-front img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  background-color: var(--shyam-900);
+  filter: grayscale(1);
+}
+
+.case-board-examine-text {
+  padding: var(--space-4) var(--space-2) var(--space-3);
+}
+
+.case-board-examine-text :is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-size: var(--heading-font-size-l);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.case-board-examine-text p {
+  max-width: none;
+  margin: var(--space-2) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--body-font-size-m);
+  line-height: 1.45;
+}
+
+.case-board-examine-card.is-note .case-board-examine-front {
+  display: grid;
+  align-items: center;
+  min-height: 320px;
+  padding: var(--space-8);
+}
+
+.case-board-examine-card.is-note .case-board-examine-text :is(h2, h3, h4, h5, h6) {
+  font-size: var(--heading-font-size-xl);
+}
+
+/* the letter: typed on old paper that was folded in three */
+.case-board-examine-back {
+  padding: clamp(1.5rem, 6vw, 3.5rem);
+  background-color: oklch(88% 0 0deg);
+  background-image:
+    linear-gradient(transparent 33%, rgb(0 0 0 / 14%) 33.2%, rgb(255 255 255 / 45%) 33.5%, transparent 35%, transparent 66%, rgb(0 0 0 / 14%) 66.2%, rgb(255 255 255 / 45%) 66.5%, transparent 68%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 -.38'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 700' preserveAspectRatio='none'%3E%3Cfilter id='s' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .006' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23s)' opacity='.3'/%3E%3C/svg%3E");
+  background-size: auto, auto, 100% 100%;
+  box-shadow:
+    inset 0 0 70px rgb(0 0 0 / 28%),
+    inset 0 0 6px rgb(0 0 0 / 30%);
+  rotate: y 180deg;
+}
+
+.case-board-examine-letter {
+  font-family: var(--code-font-family);
+}
+
+.case-board-examine-letter :is(h2, h3, h4, h5, h6) {
+  margin: 0 0 var(--space-6);
+  font-family: inherit;
+  font-size: var(--heading-font-size-m);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.case-board-examine-letter p {
+  max-width: none;
+  margin: var(--space-4) 0 0;
+  color: var(--text-color);
+  font-size: clamp(0.9375rem, 0.8rem + 0.6vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.case-board-examine-controls {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+  min-height: 44px;
+}
+
+.case-board-examine .button[hidden] {
+  display: none;
+}
+
+.case-board-examine-close {
+  position: fixed;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.case-board-examine-close::before {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  background-color: currentcolor;
+  mask: url('/icons/x.svg') center / contain no-repeat;
+}
+
+.case-board-examine-close:hover {
+  background-color: var(--surface-color);
+}
